@@ -30,6 +30,7 @@ public class ThreadLocalLogTrace implements LogTrace {
 
     @Override
     public void exception(TraceStatus status, Exception e) {
+
         complete(status, e);
     }
 
