@@ -22,7 +22,7 @@ public class ProxyFactoryConfigV1 {
         OrderControllerV1 target = new OrderControllerV1Impl(orderService(trace));
         ProxyFactory proxyFactory = new ProxyFactory(target);
         proxyFactory.addAdvisor(getAdvisor(trace));
-        OrderControllerV1 proxy = (OrderControllerV1Impl) proxyFactory.getProxy();
+        OrderControllerV1 proxy = (OrderControllerV1) proxyFactory.getProxy();
         log.info("ProxyFactory proxy={}, target={}", proxy.getClass(), target);
 
         return proxy;
@@ -34,7 +34,7 @@ public class ProxyFactoryConfigV1 {
         OrderServiceV1 target = new OrderServiceV1Impl(orderRepository(trace));
         ProxyFactory factory = new ProxyFactory(target);
         factory.addAdvisor(getAdvisor(trace));
-        OrderServiceV1 proxy = (OrderServiceV1Impl) factory.getProxy();
+        OrderServiceV1 proxy = (OrderServiceV1) factory.getProxy();
         log.info("ProxyFactory proxy={}, target={}", proxy.getClass(), target);
 
         return proxy;
@@ -47,7 +47,7 @@ public class ProxyFactoryConfigV1 {
         ProxyFactory factory = new ProxyFactory(target);
         factory.addAdvisor(getAdvisor(trace));
         // interface <= impl
-        OrderRepositoryV1 proxy = (OrderRepositoryV1Impl) factory.getProxy();
+        OrderRepositoryV1 proxy = (OrderRepositoryV1) factory.getProxy();
         log.info("ProxyFactory proxy={}, target={}", proxy.getClass(), target);
 
         return proxy;

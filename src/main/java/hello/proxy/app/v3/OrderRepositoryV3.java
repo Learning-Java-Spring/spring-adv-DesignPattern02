@@ -1,11 +1,15 @@
 package hello.proxy.app.v3;
 
+import hello.proxy.trace.TraceStatus;
+import hello.proxy.trace.logtrace.LogTrace;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
-import static java.lang.Thread.sleep;
-
 @Repository
+@RequiredArgsConstructor
 public class OrderRepositoryV3 {
+
+    private final LogTrace trace;
 
     public void save(String itemId){
         //저장로직

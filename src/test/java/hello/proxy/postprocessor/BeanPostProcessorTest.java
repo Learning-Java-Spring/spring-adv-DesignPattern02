@@ -1,0 +1,69 @@
+package hello.proxy.postprocessor;
+
+import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.Nullable;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.BeansException;
+import org.springframework.beans.factory.NoSuchBeanDefinitionException;
+import org.springframework.beans.factory.config.BeanPostProcessor;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+
+@Slf4j
+public class BeanPostProcessorTest {
+    @Test
+    void basicConfig(){
+        //Spring Container
+        ApplicationContext ctx = new AnnotationConfigApplicationContext(BeanPostProcessorConfig.class);
+
+        //A는 B로 등록된다.
+        B b = ctx.getBean("beanA", B.class);
+        b.helloB();
+
+        //A는 스프링빈으로 등록되지 않는다.
+        Assertions.assertThrows(NoSuchBeanDefinitionException.class, ()-> ctx.getBean(A.class));
+
+    }
+
+    @Configuration
+    static class BeanPostProcessorConfig{
+        @Bean(name = "beanA")
+        public A a(){
+            return new A();
+        }
+
+        @Bean
+        public AToBPostProcessor helloPostProcessor(){
+            return new AToBPostProcessor();
+        }
+    }
+
+
+
+    static class A{
+        public void helloA(){
+            log.info("helloA");
+        }
+    }
+
+    static class B{
+        public void helloB(){
+            log.info("helloB");
+        }
+    }
+
+    static class AToBPostProcessor implements BeanPostProcessor {
+        @Override
+        public @Nullable Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
+            log.info("beanName={}, bean={}", beanName, bean);
+            if (bean instanceof A){
+                return new B();
+            }
+            return bean;
+        }
+    }
+}
